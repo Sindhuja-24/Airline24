@@ -54,8 +54,8 @@
 
       <!-- Action Buttons -->
       <div class="action-buttons">
-        <button class="btn download">Download Confirmation</button>
-        <button class="btn return-home">Return Home</button>
+        <button class="btn download" onclick="alert('Downloading confirmation...')">Download Confirmation</button>
+        <button class="btn return-home" onclick="window.location.href='homePage.jsp'">Return Home</button>
       </div>
     </div>
   </div>
