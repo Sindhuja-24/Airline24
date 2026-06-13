@@ -12,8 +12,8 @@
 <body>
 <nav class="main-menu top-menu">
                 <ul>
-                    <li class="active"><a href="homePage.jsp">Home</a></li>                    <li><a href="Login.jsp">Login</a></li>
-                    <li><a href="booking.jsp">Booking</a></li>
+                    <li><a href="homePage.jsp">Home</a></li>                    <li><a href="Login.jsp">Login</a></li>
+                    <li class="active"><a href="booking.jsp">Booking</a></li>
                     <li><a href="flights.jsp">Flights</a></li>
                     <li><a href="HotelsPage.jsp">Hotels</a></li>
                     <li><a href="about.jsp">About Us</a></li>
@@ -59,24 +59,24 @@
             <h3 class="text-xl font-semibold mb-4">Passenger ${i + 1}</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                <input type="text" name="firstName_${i}" required class="input-field" />
+                <label for="firstName_${i}" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                <input type="text" id="firstName_${i}" name="firstName_${i}" required class="input-field" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                <input type="text" name="lastName_${i}" required class="input-field" />
+                <label for="lastName_${i}" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                <input type="text" id="lastName_${i}" name="lastName_${i}" required class="input-field" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input type="email" name="email_${i}" required class="input-field" />
+                <label for="email_${i}" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input type="email" id="email_${i}" name="email_${i}" required class="input-field" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
-                <input type="tel" name="phone_${i}" required class="input-field" />
+                <label for="phone_${i}" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                <input type="tel" id="phone_${i}" name="phone_${i}" required class="input-field" />
               </div>
               <div class="md:col-span-2">
-                <label class="block text-sm font-medium text-gray-700 mb-1">Passport Number</label>
-                <input type="text" name="passport_${i}" required class="input-field" />
+                <label for="passport_${i}" class="block text-sm font-medium text-gray-700 mb-1">Passport Number</label>
+                <input type="text" id="passport_${i}" name="passport_${i}" required class="input-field" />
               </div>
             </div>
           </div>
@@ -93,9 +93,25 @@
           </div>
         </div>
 
-        <a href="PaymentPage.jsp"><button type="submit" class="btn-submit">Proceed to Payment</button>
+        <button type="submit" id="submit-btn" class="btn-submit">Proceed to Payment</button>
       </form>
     </div>
   </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.querySelector('form[action="PaymentPage.jsp"]');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (form && submitBtn) {
+        form.addEventListener('submit', function() {
+          submitBtn.innerHTML = 'Processing...';
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = '0.7';
+          submitBtn.style.cursor = 'not-allowed';
+        });
+      }
+    });
+  </script>
 </body>
 </html>
