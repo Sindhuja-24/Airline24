@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
 
 <!DOCTYPE html>
@@ -28,17 +28,17 @@
       <div class="hero-content">
         <h1>Discover Your Next Adventure</h1>
         <p>Find and book the best flights and hotels worldwide</p>
-        <form action="flights.jsp" method="GET" class="search-form">
-          <input type="text" name="fromCity" placeholder="Departure City" required>
-          <input type="text" name="toCity" placeholder="Arrival City" required>
-          <input type="date" name="date" required>
-          <select name="passengers">
+        <form action="flights.jsp" method="GET" class="search-form" id="search-form">
+          <input type="text" id="from-city" name="fromCity" placeholder="Departure City" aria-label="Departure City" required>
+          <input type="text" id="to-city" name="toCity" placeholder="Arrival City" aria-label="Arrival City" required>
+          <input type="date" id="departure-date" name="date" aria-label="Flight Date" required>
+          <select id="passengers" name="passengers" aria-label="Number of Passengers">
             <option value="1">1 Adult</option>
             <option value="2">2 Adults</option>
             <option value="3">3 Adults</option>
             <option value="4">4 Adults</option>
           </select>
-          <button type="submit">Search Flights</button>
+          <button type="submit" id="search-btn">Search Flights</button>
         </form>
       </div>
     </div>
@@ -80,5 +80,22 @@
     </div>
   </section>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInp = document.getElementById('departure-date');
+      if (dateInp) dateInp.min = new Date().toLocaleDateString('en-CA');
+      const form = document.getElementById('search-form');
+      const btn = document.getElementById('search-btn');
+      if (form && btn) form.addEventListener('submit', () => {
+        btn.disabled = true; btn.textContent = 'Searching... ✈️';
+      });
+      document.querySelectorAll('.book-button').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const dest = e.target.closest('.destination-details').querySelector('h3').textContent;
+          window.location.href = 'flights.jsp?toCity=' + encodeURIComponent(dest);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
