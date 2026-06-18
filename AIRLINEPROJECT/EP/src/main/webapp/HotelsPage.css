@@ -85,7 +85,7 @@ input, select {
   border: 1px solid #ddd;
 }
 
-.filter i {
+.filter i, .filter-icon {
   position: absolute;
   right: 10px;
   top: 30px;
