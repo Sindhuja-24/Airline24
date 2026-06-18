@@ -7,17 +7,16 @@
   <link rel="stylesheet" href="HotelsPage.css">
   <link rel="stylesheet" href="Navbar.css">
   <link rel="stylesheet" href="nav.css">
-  <script src="https://cdn.jsdelivr.net/npm/lucide-icons/dist/lucide.min.js"></script>
 </head>
 <body>
   <!-- Navigation Bar -->
   <nav class="main-menu top-menu">
     <ul>
-      <li class="active"><a href="homePage.jsp">Home</a></li>
+      <li><a href="homePage.jsp">Home</a></li>
       <li><a href="Login.jsp">Login</a></li>
       <li><a href="booking.jsp">Booking</a></li>
       <li><a href="flights.jsp">Flights</a></li>
-      <li><a href="HotelsPage.jsp">Hotels</a></li>
+      <li class="active"><a href="HotelsPage.jsp">Hotels</a></li>
       <li><a href="about.jsp">About Us</a></li>
       <li><a href="contact.jsp">Contact Us</a></li>
     </ul>
@@ -32,19 +31,19 @@
         <div class="filter">
           <label for="location">Location</label>
           <input type="text" id="location" value="New York">
-          <i class="lucide-map-pin"></i>
+          <span aria-hidden="true" class="filter-icon">📍</span>
         </div>
 
         <div class="filter">
           <label for="check-in">Check-in</label>
           <input type="date" id="check-in">
-          <i class="lucide-calendar"></i>
+          <span aria-hidden="true" class="filter-icon">📅</span>
         </div>
 
         <div class="filter">
           <label for="check-out">Check-out</label>
           <input type="date" id="check-out">
-          <i class="lucide-calendar"></i>
+          <span aria-hidden="true" class="filter-icon">📅</span>
         </div>
 
         <div class="filter">
@@ -55,7 +54,10 @@
             <option value="3">3 Guests</option>
             <option value="4">4 Guests</option>
           </select>
-          <i class="lucide-users"></i>
+          <span aria-hidden="true" class="filter-icon">👥</span>
+        </div>
+        <div class="filter" style="display: flex; align-items: flex-end;">
+          <button id="search-hotels-btn" type="button" style="width: 100%; height: 40px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Search Hotels</button>
         </div>
       </div>
     </header>
@@ -98,6 +100,35 @@
       // Redirect to HotelDetailsPage.jsp with hotel name as a URL parameter
       window.location.href = "HotelDetailsPage.jsp";
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set min date for check-in and check-out to today
+      const today = new Date().toLocaleDateString('en-CA');
+      const checkInInput = document.getElementById('check-in');
+      const checkOutInput = document.getElementById('check-out');
+
+      if (checkInInput) checkInInput.setAttribute('min', today);
+      if (checkOutInput) checkOutInput.setAttribute('min', today);
+
+      // Loading state for search button
+      const searchBtn = document.getElementById('search-hotels-btn');
+      if (searchBtn) {
+        searchBtn.addEventListener('click', function() {
+          this.disabled = true;
+          this.innerHTML = 'Searching... 🏨';
+          this.style.opacity = '0.7';
+          this.style.cursor = 'not-allowed';
+
+          // Simulate search delay then reset
+          setTimeout(() => {
+            this.disabled = false;
+            this.innerHTML = 'Search Hotels';
+            this.style.opacity = '1';
+            this.style.cursor = 'pointer';
+          }, 1500);
+        });
+      }
+    });
   </script>
 
 </body>
