@@ -75,10 +75,10 @@
 <body>
     <nav class="main-menu top-menu">
         <ul>
-            <li class="active"><a href="homePage.jsp">Home</a></li>
+            <li><a href="homePage.jsp">Home</a></li>
             <li><a href="Login.jsp">Login</a></li>
             <li><a href="booking.jsp">Booking</a></li>
-            <li><a href="flights.jsp">Flights</a></li>
+            <li class="active"><a href="flights.jsp">Flights</a></li>
             <li><a href="HotelsPage.jsp">Hotels</a></li>
             <li><a href="about.jsp">About Us</a></li>
             <li><a href="contact.jsp">Contact Us</a></li>
@@ -116,7 +116,7 @@
                     <option>4 Passengers</option>
                 </select>
             </div>
-            <button class="search-button">Search</button>
+            <button class="search-button" id="search-btn">Search</button>
         </div>
 
         <!-- Flight Cards Section -->
@@ -251,5 +251,21 @@
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('departure-date');
+            const searchBtn = document.getElementById('search-btn');
+            if (dateInput) dateInput.min = new Date().toLocaleDateString('en-CA');
+            searchBtn?.addEventListener('click', function() {
+                const originalText = searchBtn.textContent;
+                searchBtn.textContent = 'Searching... ✈️';
+                searchBtn.disabled = true;
+                setTimeout(() => {
+                    searchBtn.textContent = originalText;
+                    searchBtn.disabled = false;
+                }, 1000);
+            });
+        });
+    </script>
 </body>
 </html>
