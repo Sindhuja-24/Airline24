@@ -55,9 +55,15 @@
       <!-- Action Buttons -->
       <div class="action-buttons">
         <button class="btn download">Download Confirmation</button>
-        <button class="btn return-home">Return Home</button>
+        <button class="btn return-home" id="return-home">Return Home</button>
       </div>
     </div>
   </div>
+
+  <script>
+    document.getElementById('return-home').addEventListener('click', function() {
+      window.location.href = 'homePage.jsp';
+    });
+  </script>
 </body>
 </html>
