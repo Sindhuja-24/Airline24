@@ -55,7 +55,7 @@
       <!-- Action Buttons -->
       <div class="action-buttons">
         <button class="btn download">Download Confirmation</button>
-        <button class="btn return-home">Return Home</button>
+        <a href="homePage.jsp" class="btn return-home" style="text-decoration: none; display: inline-block;">Return Home</a>
       </div>
     </div>
   </div>
