@@ -12,8 +12,8 @@
 <body>
 <nav class="main-menu top-menu">
                 <ul>
-                    <li class="active"><a href="homePage.jsp">Home</a></li>                    <li><a href="Login.jsp">Login</a></li>
-                    <li><a href="booking.jsp">Booking</a></li>
+                    <li><a href="homePage.jsp">Home</a></li>                    <li><a href="Login.jsp">Login</a></li>
+                    <li class="active"><a href="booking.jsp">Booking</a></li>
                     <li><a href="flights.jsp">Flights</a></li>
                     <li><a href="HotelsPage.jsp">Hotels</a></li>
                     <li><a href="about.jsp">About Us</a></li>
@@ -52,7 +52,7 @@
         </div>
       </div>
 
-      <form action="PaymentPage.jsp" method="POST">
+      <form action="PaymentPage.jsp" method="POST" id="booking-form">
         <!-- Passenger Information Fields -->
         <c:forEach var="i" begin="0" end="${passengers - 1}">
           <div class="passenger-info bg-white rounded-lg shadow-md p-6 mb-6">
@@ -93,9 +93,16 @@
           </div>
         </div>
 
-        <a href="PaymentPage.jsp"><button type="submit" class="btn-submit">Proceed to Payment</button>
+        <button type="submit" id="submit-btn" class="btn-submit">Proceed to Payment</button>
       </form>
     </div>
   </div>
+  <script>
+    document.getElementById('booking-form').addEventListener('submit', function() {
+      const btn = document.getElementById('submit-btn');
+      btn.innerHTML = 'Processing... ✈️';
+      // Do not disable to allow form submission to proceed in this environment
+    });
+  </script>
 </body>
 </html>

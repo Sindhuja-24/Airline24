@@ -28,17 +28,17 @@
       <div class="hero-content">
         <h1>Discover Your Next Adventure</h1>
         <p>Find and book the best flights and hotels worldwide</p>
-        <form action="flights.jsp" method="GET" class="search-form">
-          <input type="text" name="fromCity" placeholder="Departure City" required>
-          <input type="text" name="toCity" placeholder="Arrival City" required>
-          <input type="date" name="date" required>
-          <select name="passengers">
+        <form action="flights.jsp" method="GET" class="search-form" id="search-form">
+          <input type="text" name="fromCity" id="from-city" placeholder="Departure City" required aria-label="Departure City">
+          <input type="text" name="toCity" id="to-city" placeholder="Arrival City" required aria-label="Arrival City">
+          <input type="date" name="date" id="departure-date" required aria-label="Departure Date">
+          <select name="passengers" id="passengers" aria-label="Number of Passengers">
             <option value="1">1 Adult</option>
             <option value="2">2 Adults</option>
             <option value="3">3 Adults</option>
             <option value="4">4 Adults</option>
           </select>
-          <button type="submit">Search Flights</button>
+          <button type="submit" id="search-btn">Search Flights</button>
         </form>
       </div>
     </div>
@@ -54,7 +54,7 @@
           <h3>Paris</h3>
           <p>France</p>
           <span class="price">$499</span>
-          <button class="book-button">Book Now</button>
+          <button class="book-button" onclick="bookDestination('Paris')">Book Now</button>
         </div>
       </div>
 
@@ -64,7 +64,7 @@
           <h3>Tokyo</h3>
           <p>Japan</p>
           <span class="price">$799</span>
-          <button class="book-button">Book Now</button>
+          <button class="book-button" onclick="bookDestination('Tokyo')">Book Now</button>
         </div>
       </div>
 
@@ -74,11 +74,29 @@
           <h3>New York</h3>
           <p>USA</p>
           <span class="price">$399</span>
-          <button class="book-button">Book Now</button>
+          <button class="book-button" onclick="bookDestination('New York')">Book Now</button>
         </div>
       </div>
     </div>
   </section>
 
+  <script>
+    // Set min date to today
+    document.getElementById('departure-date').min = new Date().toLocaleDateString('en-CA');
+
+    // Loading state for search form
+    document.getElementById('search-form').addEventListener('submit', function() {
+      const btn = document.getElementById('search-btn');
+      btn.innerHTML = 'Searching... ✈️';
+      btn.disabled = true;
+    });
+
+    // Book Now button functionality
+    function bookDestination(city) {
+      document.getElementById('to-city').value = city;
+      document.getElementById('search-form').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('to-city').focus();
+    }
+  </script>
 </body>
 </html>
