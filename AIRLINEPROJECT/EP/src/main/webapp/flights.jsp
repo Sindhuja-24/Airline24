@@ -70,6 +70,11 @@
             background-color: #0056b3;
             color: #fff;
         }
+
+        .search-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
@@ -116,7 +121,7 @@
                     <option>4 Passengers</option>
                 </select>
             </div>
-            <button class="search-button">Search</button>
+            <button id="search-btn" class="search-button">Search</button>
         </div>
 
         <!-- Flight Cards Section -->
@@ -251,5 +256,12 @@
             </div>
         </div>
     </div>
+    <script>
+        document.getElementById('search-btn').addEventListener('click', function() {
+            this.innerHTML = 'Searching... ✈️';
+            this.disabled = true;
+            this.setAttribute('aria-busy', 'true');
+        });
+    </script>
 </body>
 </html>
