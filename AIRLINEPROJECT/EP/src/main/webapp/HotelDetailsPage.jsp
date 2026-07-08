@@ -10,11 +10,11 @@
 <body>
     <nav class="main-menu top-menu">
         <ul>
-            <li class="active"><a href="homePage.jsp">Home</a></li>
+            <li><a href="homePage.jsp">Home</a></li>
             <li><a href="Login.jsp">Login</a></li>
             <li><a href="booking.jsp">Booking</a></li>
             <li><a href="flights.jsp">Flights</a></li>
-            <li><a href="HotelsPage.jsp">Hotels</a></li>
+            <li class="active"><a href="HotelsPage.jsp">Hotels</a></li>
             <li><a href="about.jsp">About Us</a></li>
             <li><a href="contact.jsp">Contact Us</a></li>
         </ul>
@@ -30,10 +30,10 @@
                 <h1>Grand Plaza Hotel</h1>
                 <p>Experience luxury and comfort in the heart of the city.</p>
                 <div class="amenities">
-                    <span>Free WiFi</span>
-                    <span>Restaurant</span>
-                    <span>Spa</span>
-                    <span>Conference Rooms</span>
+                    <span aria-label="Free WiFi">📶 Free WiFi</span>
+                    <span aria-label="Restaurant">🍴 Restaurant</span>
+                    <span aria-label="Spa">💆‍♀️ Spa</span>
+                    <span aria-label="Conference Rooms">🤝 Conference Rooms</span>
                 </div>
             </div>
 
@@ -75,9 +75,18 @@
             document.getElementById("room-details-modal").classList.toggle("hidden");
         }
 
-        // Updated function to redirect to HotelPaymentPage.jsp
+        // Updated function to redirect to HotelPaymentPage.jsp with loading state
         function bookRoom(roomId) {
-            window.location.href = `HotelPaymentPage.jsp`;
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Booking...';
+            btn.style.opacity = '0.7';
+            btn.style.cursor = 'not-allowed';
+
+            setTimeout(() => {
+                window.location.href = `HotelPaymentPage.jsp`;
+            }, 1000);
         }
     </script>
 </body>

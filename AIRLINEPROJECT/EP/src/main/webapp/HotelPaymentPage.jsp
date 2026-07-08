@@ -52,8 +52,6 @@
           </div>
         </div>
 
-        <a href="HotelBookingSuccess.jsp">
-
         <button type="submit" id="pay-button">Pay $200</button>
       </form>
 
