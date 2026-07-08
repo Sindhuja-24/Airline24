@@ -29,3 +29,10 @@ nav ul li a:hover {
     background-color: #575757;
     border-radius: 5px;
 }
+
+nav ul li.active a {
+    background-color: #2563eb;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+}

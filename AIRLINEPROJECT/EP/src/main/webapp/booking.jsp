@@ -12,8 +12,8 @@
 <body>
 <nav class="main-menu top-menu">
                 <ul>
-                    <li class="active"><a href="homePage.jsp">Home</a></li>                    <li><a href="Login.jsp">Login</a></li>
-                    <li><a href="booking.jsp">Booking</a></li>
+                    <li><a href="homePage.jsp">Home</a></li>                    <li><a href="Login.jsp">Login</a></li>
+                    <li class="active"><a href="booking.jsp">Booking</a></li>
                     <li><a href="flights.jsp">Flights</a></li>
                     <li><a href="HotelsPage.jsp">Hotels</a></li>
                     <li><a href="about.jsp">About Us</a></li>
@@ -93,7 +93,7 @@
           </div>
         </div>
 
-        <a href="PaymentPage.jsp"><button type="submit" class="btn-submit">Proceed to Payment</button>
+        <button type="submit" class="btn-submit">Proceed to Payment</button>
       </form>
     </div>
   </div>
